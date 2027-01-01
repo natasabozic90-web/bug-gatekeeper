@@ -50,4 +50,4 @@ Test the live check on a set of invented tickets, compare its results with my ow
 
 ## About
 
-This is a personal project. I defined the problem, the rules and the user flow, and built the prototype with Claude, an AI assistant.
+This is a personal project. I defined the problem, the rules and the user flow, and built the prototype with Claude.
