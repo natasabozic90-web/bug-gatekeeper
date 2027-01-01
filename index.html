@@ -5,14 +5,14 @@
 <meta name="description" content="A clickable prototype of a bug report form that asks for missing details before a ticket is created.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#10131c,#eef1fb);--soft:light-dark(#4a5164,#aab3cc);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#c3cce6,#36405f);--field:light-dark(#fff,#0e1322);--blue:light-dark(#1240e0,#8fa8ff);--ok:light-dark(#0b6b3a,#6fd6a0);--warn:light-dark(#8a4b00,#f3b969);--bad:light-dark(#b3182a,#ff96a0)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#10131c,#eef1fb);--soft:light-dark(#4a5164,#aab3cc);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#c3cce6,#36405f);--field:light-dark(#fff,#0e1322);--blue:light-dark(#4a6590,#a9bddd);--ok:light-dark(#0b6b3a,#6fd6a0);--warn:light-dark(#8a4b00,#f3b969);--bad:light-dark(#b3182a,#ff96a0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
 h2{font-size:23px}h3{font-size:19px;line-height:1.25}p{margin:0}
 [hidden]{display:none!important}
-header{background:#1240e0;color:#fff}
+header{background:#3b4556;color:#fff}
 header,main,footer{padding:26px max(4vw,16px,calc((100vw - 1240px)/2))}
 header h1{font-size:clamp(32px,5vw,44px)}header p{margin-top:8px;max-width:62ch}
 main{display:grid;gap:36px}
@@ -25,7 +25,7 @@ label,legend{font-weight:600}
 textarea,select,input[type=file]{width:100%;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:11px 12px;margin-top:6px}
 textarea{resize:vertical}select{min-height:46px}
 button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button.main{background:#1240e0;border-color:#1240e0;color:#fff;padding-inline:24px}
+button.main{background:#4a6590;border-color:#4a6590;color:#fff;padding-inline:24px}
 button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--zone)}
 button:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
