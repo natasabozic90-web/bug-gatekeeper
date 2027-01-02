@@ -22,6 +22,10 @@ form,.stack{display:grid;gap:16px}
 label,legend{font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .note{color:var(--soft);font-size:14px}
+.demo{border:2px dashed var(--soft);border-radius:8px;padding:14px 16px;display:grid;gap:10px}
+.demo button{border-style:dashed;border-color:var(--soft)}
+.tag{justify-self:start;font-size:13px;font-weight:600;line-height:1.3;padding:3px 9px;border-radius:4px;background:var(--ink);color:var(--bg)}
+.who{display:grid;gap:4px}
 textarea,select,input[type=file]{width:100%;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:11px 12px;margin-top:6px}
 textarea{resize:vertical}select{min-height:46px}
 button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -48,9 +52,10 @@ footer{color:var(--soft);font-size:14px;padding-top:0}footer p{max-width:75ch}
 </style></head><body>
 <header><h1>Bug ticket gatekeeper</h1><p>Describe the bug in your own words. If developers would need more to start, you are asked for it before the ticket is created.</p></header>
 <main>
+<section class="demo" aria-label="Prototype controls"><span class="tag">Prototype only</span><p id="exl">Pick an invented report to test the form. The person reporting a bug would not see anything inside a dashed box.</p><div class="row" id="ex" role="group" aria-labelledby="exl"></div><p class="note">The reports come from Factuo, a fictional invoicing app.</p></section>
 <div class="work">
 <form id="form" novalidate>
-<div><p class="note" id="exl">Try an invented report from Factuo, a fictional invoicing app:</p><div class="row" id="ex" role="group" aria-labelledby="exl" style="margin-top:8px"></div></div>
+<div class="who"><h2>Report a bug</h2><p class="note">What the person reporting the bug sees</p></div>
 <div><label for="msg">What went wrong?</label><textarea id="msg" rows="5"></textarea></div>
 <div><label for="file">Screenshot or video</label> <strong class="s vague">Strongly encouraged</strong><p class="note">Showing the bug is often quicker than describing it. A short walkthrough video is best. Files stay in your browser.</p><input id="file" type="file" accept="image/*,video/*" multiple><div id="shots" style="margin-top:8px"></div></div>
 <div id="ask" hidden></div>
@@ -58,9 +63,9 @@ footer{color:var(--soft);font-size:14px;padding-top:0}footer p{max-width:75ch}
 <div class="row"><button class="main" id="go">Create ticket</button><button type="button" id="new">Start over</button></div>
 <div id="skip" class="stack" hidden><p><strong class="vague">Before you submit without these details:</strong> complete tickets are usually resolved much faster, because developers can start without coming back to you with questions.</p><div><label for="why">Why are you sending it incomplete?</label><select id="why"><option value="">Choose a reason</option><option>System is down, this can't wait</option><option>I don't have this information</option><option>The check got it wrong</option></select></div><div><button type="button" id="force">Submit anyway</button></div></div>
 </form>
-<section class="ticket" aria-label="Ticket preview"><p class="note">What the developer will get</p><h3 id="pt"></h3><dl id="pv"></dl></section>
+<section class="demo" aria-label="Ticket preview"><span class="tag">Prototype only</span><p>Behind the scenes: the ticket the developer would get. The person reporting the bug does not see this.</p><div class="ticket"><h3 id="pt"></h3><dl id="pv"></dl></div></section>
 </div>
-<section><h2>Developer queue</h2><div class="nums" id="nums"></div><div id="queue"></div></section>
+<section class="demo"><span class="tag">Prototype only</span><div class="who"><h2>Developer queue</h2><p>Shows where tickets would go. In a real product, this would be the team's own tracking tool.</p></div><div class="nums" id="nums"></div><div id="queue"></div></section>
 </main>
 <footer><p id="engine"></p></footer>
 <script>
@@ -102,7 +107,7 @@ function ask(){
  $('ask').innerHTML=`<h3>${a.length===1?'One detail':a.length+' details'} to add before this can be created</h3>`+
  a.map(([k,l])=>`<div><label for="a-${k}">${esc(S.r[k].question||'Please add: '+l)}</label><textarea id="a-${k}" data-k="${k}" rows="2">${esc(S.ans[k])}</textarea></div>`).join('')+
  (S.files.length?'':`<p><strong>${shot?'You mention a screenshot or video, but nothing is attached.':'No screenshot or video yet.'}</strong> Please add one above if you can. It helps developers see the problem straight away.</p>`)+
- (prep?'<div><button type="button" id="fill">Fill in sample answers</button></div>':'');
+ (prep?'<div class="demo"><span class="tag">Prototype only</span><div><button type="button" id="fill">Fill in sample answers</button></div></div>':'');
 }
 function queue(){
  const t=S.q.length,i=S.q.filter(x=>x.why).length;
@@ -161,7 +166,7 @@ $('form').addEventListener('submit',async ev=>{
   if(!askable().length)return save('');
   preview();ask();say('');$('ask').querySelector('textarea').focus();
  }catch(x){if(me!==run)return;setBusy(false);
-  say(x?.code==='none'?'This online demo checks the four examples only, with their sample answers. Pick one above to see how it works.':x?.code==='not_granted'?'The live check needs your permission to use Claude. Nothing was created.':x?.code==='rate_limited'?'Too many checks right now. Wait a minute and try again. Your text is still here.':'The check didn’t finish. Your text is still here, so try again.')}
+  say(x?.code==='none'?'This online demo checks the four examples only, with their sample answers. Pick one in the "Prototype only" box to see how it works.':x?.code==='not_granted'?'The live check needs your permission to use Claude. Nothing was created.':x?.code==='rate_limited'?'Too many checks right now. Wait a minute and try again. Your text is still here.':'The check didn’t finish. Your text is still here, so try again.')}
 });
 $('msg').addEventListener('input',e=>{S.msg=e.target.value});
 $('ask').addEventListener('input',e=>{if(e.target.dataset.k)S.ans[e.target.dataset.k]=e.target.value});
