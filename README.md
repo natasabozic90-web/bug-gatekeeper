@@ -25,6 +25,7 @@ Throughout my career in product and business analysis, I have seen the same thin
 - **There is a way out.** "Submit anyway" asks for a reason and marks the ticket as incomplete, so an urgent problem is never blocked.
 - **A screenshot or video is strongly encouraged, not required.** Some problems can't be captured.
 - **It should never guess.** An invented step can waste more developer time than a missing one.
+- **The reporter sees only what they need.** The finished ticket and the developer queue are shown in this demo, but they wouldn't be part of the reporter's screen.
 
 ## Why use AI?
 
